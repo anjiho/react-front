@@ -7,15 +7,32 @@ import Header from './layout/Header';
 import Footer from './layout/Footer';
 import { BrowserRouter } from 'react-router-dom';
 
+import {
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
+
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+
+const queryClient = new QueryClient({
+  defaultOptions : {
+    queries : {
+      retry: 1,          // 실패 시 재시도 횟수
+      refetchOnWindowFocus: false, // 화면 포커스시 재요청 비활성화
+    },
+  },
+});
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  // <React.StrictMode>
+  <QueryClientProvider client={queryClient}>
   <BrowserRouter>
     <Header/>
     <App />
     <Footer/>
   </BrowserRouter>
-  // </React.StrictMode>
+    <ReactQueryDevtools initialIsOpen={false}/>
+  </QueryClientProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function

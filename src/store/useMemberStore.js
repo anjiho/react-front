@@ -3,6 +3,7 @@ import { create } from "zustand";
 const useMemberStore = create((set) => ({
     //상태 정의
     member : {
+        memberIdx: 0,
         memberId: '',
         memberName: '',
         memberPassword: '',

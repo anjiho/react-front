@@ -12,6 +12,10 @@ import BoardList from './routers/BoardList';
 import BoardDetail from './routers/BoardDetail';
 import BoardWrite from './routers/BoardWrite';
 import MemberReg from './routers/MemberReg';
+import CarInfo from './routers/VehicleInfo';
+import VehicleManage from './routers/VehicleManage';
+import SnsLoginRedirect from './routers/SnsLoginRedirect';
+import SnsLogoutRedirect from './routers/SnsLogoutRedirect';
 
 
 function App() {
@@ -22,6 +26,10 @@ function App() {
       <Route path='/board/:idx' element={<BoardDetail/>}/>
       <Route path='/board/write' element={<BoardWrite/>}/>
       <Route path='/member/reg' element={<MemberReg/>}/>
+      <Route path='/vehicle' element={<CarInfo/>}/>
+      <Route path='/vehicle/manage' element={<VehicleManage/>}/>
+      <Route path='/snsLoginRedirect' element={<SnsLoginRedirect/>}/>
+      <Route path='/snsLogoutRedirect' element={<SnsLogoutRedirect/>}/>
 
     </Routes>
   );

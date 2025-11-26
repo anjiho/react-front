@@ -2,7 +2,7 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: process.env.REACT_APP_API_URL,
-  timeout: 5000, // 5초 타임아웃
+  timeout: 10000, // 5초 타임아웃
 });
 
 // 요청/응답 로깅 (선택)

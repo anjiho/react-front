@@ -222,6 +222,7 @@ const MemberReg = () => {
                     value={member.memberId}
                     onChange={onChange}
                     onBlur={() => handleBlur("idTouched")}
+                    ref={idInput}
                     />
                     <button className="btn btn-outline-secondary" onClick={checkDuplicate}>중복확인</button>
                 </div>
@@ -242,6 +243,7 @@ const MemberReg = () => {
                 value={member.memberName}
                 onChange={onChange}
                 onBlur={() => handleBlur("nameTouched")}
+                ref={nameInput}
                 />
                 {touched.nameTouched && member.memberName.trim() === "" && (
                 <div className="text-danger mt-1">이름을 입력하세요.</div>
@@ -260,6 +262,7 @@ const MemberReg = () => {
                 value={member.memberPassword}
                 onChange={onChange}
                 onBlur={() => handleBlur("passwordTouched")}
+                ref={passwordInput}
                 />
                 {touched.passwordTouched && member.memberPassword.trim() === "" && (
                 <div className="text-danger mt-1">패스워드를 입력하세요.</div>
@@ -278,6 +281,7 @@ const MemberReg = () => {
                 value={member.rePassword}
                 onChange={onChange}
                 onBlur={() => handleBlur("rePasswordTouched")}
+                ref={rePasswordInput}
                 />
                 {touched.rePasswordTouched && member.rePassword.trim() === "" && (
                 <div className="text-danger mt-1">패스워드 확인을 입력하세요.</div>
